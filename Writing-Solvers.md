@@ -55,7 +55,8 @@ export default {
 - `reach` (required, 0 to 4) is how many cells away it reads. `cell.sample(dx, dy, i)` gives sample `i` of the cell
   `dx` across and `dy` down, as `[r, g, b]`, 0 to 255; past `reach` it throws.
 - `chars` are characters of its own, added to the layer's set for it, so it can draw `░` where the set has none.
-- `solve(cell, look)` returns `{ char, fg, bg }`, a color being `{ r, g, b }` (0 to 255) or a palette index. `look`
+- `solve(cell, look)` returns `{ char, fg, bg }`, a color being `{ r, g, b }` or `[r, g, b]` (0 to 255) or a palette
+  index. `look`
   holds the layer's settings (`look.options`, `look.palette`, `look.style`, `look.glyphs`) and By shape's helpers:
   `look.gray`, `look.mix`, `look.nearest`, and `look.byShape()`, By shape's own pick for the cell, to leave a cell to it.
 
@@ -68,8 +69,8 @@ The official [Outlines](https://github.com/jejacks0n/phosphor/tree/main/plugins/
 
 - **The result is held to the layer.** A color gets the palette's nearest. A character the layer's set and your `chars`
   don't hold is the set's first, and the plugin's row in the Plugins dialog says so. Color ASCII's background is black,
-  and Monochrome ASCII is white on black, whatever you return. A color that's out of range, an index the palette doesn't
-  have, or an `[r, g, b]` list is black: name the channels.
+  and Monochrome ASCII is white on black, whatever you return. A channel under 0 or over 255 is held to the range. A
+  channel that isn't a finite number (`NaN`, say), or an index the palette doesn't have, is black, so the mistake shows.
 - **Objects are reused.** `cell.sample`'s array, `look.byShape()`'s answer and `cell` itself are each one object for
   every call. Copy what you keep.
 - **Reach costs.** When part of the drawing changes, the changed area grown by `reach` is worked out again (and by twice

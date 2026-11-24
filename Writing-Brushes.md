@@ -50,7 +50,7 @@ export default {
   then `end(paint)` (optional) at the release. A place is `{ x, y }` in grid pixels, fractional as the pointer gives it.
 - `paint` is one object for the whole stroke. `paint.dab(from, to, size, hardness)` gives the pixels a round brush
   covers, as the Brush lays them, so a brush needn't work out its own footprint. `paint.put(x, y, color, alpha)` paints
-  one pixel over what the layer had when the stroke began; `paint.set` makes it exactly a color, or clears it.
+  one pixel over what the layer had when the stroke began, a color being `{ r, g, b }` or `[r, g, b]`, 0 to 255; `paint.set` makes it exactly a color, or clears it.
   `paint.shown(x, y)` and `paint.own(x, y)` read what's there. `paint.fg`, `paint.bg` and `paint.options` are what
   they say.
 - `size` names the slider that is the brush's size: it gets the Brush's circle under the pointer, and `[` and `]` step
