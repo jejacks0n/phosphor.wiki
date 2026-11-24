@@ -84,6 +84,8 @@ The official [Outlines](https://github.com/jejacks0n/phosphor/tree/main/plugins/
   where By shape uses its own:
   [docs/plugins.md, The shader](https://github.com/jejacks0n/phosphor/blob/main/docs/plugins.md#the-shader). Use only
   the names listed there (`sampleAt`, `put`, `cell` and the rest). Phosphor's own begin `ph_` and can change in any
-  release, so don't use or declare a name that begins `ph_` (as of the first release).
+  release, so don't use or declare a name that begins `ph_` (as of the first release). Functions and constants the
+  passes share go in the shader's `helpers`, put before each pass's function: a pass is one function's body.
 - **Not in rooms.** A room doesn't offer plugin solvers, and a drawing with a layer on one can't be hosted.
-- **A drawing without the plugin** keeps the choice and its options, and shows By shape until the plugin is back.
+- **A drawing without the plugin** keeps the choice and its options, and shows By shape until the plugin is back. It
+  keeps the solver's and the plugin's names too, so its note says which plugin to install ("Shades isn't installed.").

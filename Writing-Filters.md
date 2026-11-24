@@ -42,7 +42,8 @@ export default {
   after a prelude that gives `pixel(vec2 d)`, the color `d` pixels away as the pass before left it, `uv` and
   `uResolution`, `luma(vec3 c)`, and `opt_<id>` for each option: a `float` for a slider, a `bool` for a checkbox, an
   `int` for a choice, a `vec3` (0 to 1) for a color.
-- `passes` holds 1 to 4 passes, run in order, each reading what the one before left.
+- `passes` holds 1 to 4 passes, run in order, each reading what the one before left. A pass is one function's body, so
+  functions and constants the passes share go in `helpers`, a string Phosphor puts before each pass's function.
 
 The full prelude: [docs/plugins.md, Writing a filter](https://github.com/jejacks0n/phosphor/blob/main/docs/plugins.md#writing-a-filter).
 The official [Aberration](https://github.com/jejacks0n/phosphor/tree/main/plugins/aberration) splits the colors
