@@ -81,6 +81,8 @@ The official [Outlines](https://github.com/jejacks0n/phosphor/tree/main/plugins/
 - **The shader is optional.** A solver can give each pass in GLSL ES 3.00 too, so the graphics card does a large
   drawing. The JavaScript is the reference: Phosphor checks the shader against it before using it, and uses it only
   where By shape uses its own:
-  [docs/plugins.md, The shader](https://github.com/jejacks0n/phosphor/blob/main/docs/plugins.md#the-shader).
+  [docs/plugins.md, The shader](https://github.com/jejacks0n/phosphor/blob/main/docs/plugins.md#the-shader). Use only
+  the names listed there (`sampleAt`, `put`, `cell` and the rest). Phosphor's own begin `ph_` and can change in any
+  release, so don't use or declare a name that begins `ph_` (as of the first release).
 - **Not in rooms.** A room doesn't offer plugin solvers, and a drawing with a layer on one can't be hosted.
 - **A drawing without the plugin** keeps the choice and its options, and shows By shape until the plugin is back.

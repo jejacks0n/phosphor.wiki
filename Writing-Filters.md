@@ -54,11 +54,13 @@ sideways.
   back. Make each default the setting that changes nothing, as Amount 0 is here. A filter needs at least one option (as of the first release).
 - **GLSL ES 3.00** (as of the first release), the language a solver's shader is in: loops can run as far as an option
   says, and there are whole numbers. It keeps some words for itself, so a variable named `sample`, `filter`, `input`,
-  `output`, `common` or `active` doesn't build. A browser without WebGL 2 builds no filter.
+  `output`, `common` or `active` doesn't build. A browser without WebGL 2 builds no filter. Use only the names the
+  prelude lists: Phosphor's own begin `ph_` and can change in any release, so don't use or declare one.
 - **No JavaScript twin.** The picture is made only on the graphics card. A pass that doesn't build is skipped, with the
   rest of its filter, and its group shows the compiler's log.
 - **Where it runs.** After Blur, Simplify and Edges, before the color sliders, Sharpen and the palette, everywhere the
-  picture's effects run: the canvas, exports and Bake. It changes the picture only, never paint or characters.
+  picture's effects run: the canvas, exports and Bake. It changes the picture only, never paint or characters. Two
+  filters run in the order their groups show, by plugin id and then filter id (as of the first release).
 - **Its values are the drawing's**, saved with it, and each change is an undo step.
 - **Not in rooms.** A room shows no plugin filter groups, and a drawing holding a filter's values can't be hosted until
   it's Reset.
